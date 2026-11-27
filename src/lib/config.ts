@@ -50,3 +50,6 @@ export const DISCORD = "https://discord.gg/uZRPcNb3m7";
 // GitHub, X and Discord, as in the footer of zoka.network.
 export const GITHUB_ORG = "https://github.com/zoka-network";
 export const X_URL = "https://x.com/zokanetwork";
+// The testnet's other two public pages, linked from the footer.
+export const WALLET_URL = "https://wallet.zoka.network";
+export const FAUCET_URL = "https://faucet.zoka.network";
