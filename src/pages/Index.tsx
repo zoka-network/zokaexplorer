@@ -75,7 +75,7 @@ const Index = () => {
         <Stat
           label="Checkpoint"
           value={s?.checkpoint ? `#${formatInteger(s.checkpoint.height)}` : "—"}
-          hint="Signed by 2 of 3 authority keys, Ed25519 + ML-DSA-65"
+          hint="Signed by 2 of 3 authority keys"
         />
         <Stat label="Mempool" value={s ? formatInteger(s.mempool_transactions) : "—"} hint="Transfers waiting for a block" />
         <Stat
