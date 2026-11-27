@@ -1,14 +1,29 @@
 import { Github, MessageCircle } from "lucide-react";
-import { DISCORD, EXPLORER_REPO, GITHUB_ORG, X_URL, ZOKA_SITE, ZSILENT_RELEASES } from "@/lib/config";
+import {
+  DISCORD,
+  EXPLORER_REPO,
+  FAUCET_URL,
+  GITHUB_ORG,
+  WALLET_URL,
+  X_URL,
+  ZOKA_SITE,
+  ZSILENT_RELEASES,
+} from "@/lib/config";
 
 // The same networks and marks as the footer of zoka.network.
 const SiteFooter = () => (
   <footer className="scan-footer">
     <div className="scan-footer-inner">
-      <span>ZokaScan reads a Zoka node's public, read-only API. Test coins, no value.</span>
+      <span>ZokaScan reads a Zoka node's public API. Test coins, no value.</span>
       <div className="flex flex-wrap items-center gap-5">
         <a href={ZOKA_SITE} target="_blank" rel="noopener noreferrer">
           zoka.network
+        </a>
+        <a href={WALLET_URL} target="_blank" rel="noopener noreferrer">
+          Wallet
+        </a>
+        <a href={FAUCET_URL} target="_blank" rel="noopener noreferrer">
+          Faucet
         </a>
         <a href={ZSILENT_RELEASES} target="_blank" rel="noopener noreferrer">
           ZSilent
