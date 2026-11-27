@@ -26,6 +26,15 @@ export const TARGET_BLOCK_SECS = 120;
 export const COINBASE_MATURITY = 60;
 export const MAX_SUPPLY_ZKA = 23_000_000;
 
+// The spend proof since this height: v4, a network upgrade, not a restart
+// (zoka-pq-pool's TESTNET_PROOF_V4_HEIGHT).
+export const PROOF_V4_HEIGHT = 10_000;
+// A v4 proof as measured for two and for eight spent notes (docs/PRUEBA-V4.md
+// of the node repository). Every payment has two outputs.
+export const PROOF_V4_BYTES = { two: 737_480, eight: 796_449 } as const;
+// Zoka's own iroh relays. Nodes also know n0's and use the fastest.
+export const RELAYS = "relay1 and relay2.zoka.network";
+
 // Chart marks: the Quantic pink, a step deeper than the text pink so a thin
 // line still reads on black.
 export const CHART_INK = "#d9659f";

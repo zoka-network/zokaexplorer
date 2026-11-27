@@ -5,8 +5,16 @@ import Layout from "@/components/Layout";
 import LiveStatus from "@/components/LiveStatus";
 import NetworkCharts from "@/components/NetworkCharts";
 import { api } from "@/lib/api";
-import { API_URL, COINBASE_MATURITY, REFRESH_MS, ZOKA_SITE } from "@/lib/config";
-import { formatInteger, formatZka } from "@/lib/format";
+import {
+  API_URL,
+  COINBASE_MATURITY,
+  PROOF_V4_BYTES,
+  PROOF_V4_HEIGHT,
+  REFRESH_MS,
+  RELAYS,
+  ZOKA_SITE,
+} from "@/lib/config";
+import { formatBytes, formatInteger, formatZka } from "@/lib/format";
 import { useRemembered } from "@/lib/live";
 import type { Checkpoint } from "@/lib/types";
 
@@ -46,7 +54,7 @@ const Network = () => {
     <Layout title="Network">
       <section className="scan-hero">
         <div className="scan-eyebrow">Network</div>
-        <h1 className="scan-title">Zoka Quantic Testnet v3.</h1>
+        <h1 className="scan-title">Zoka Quantic Testnet.</h1>
         <p className="scan-lede">
           A chain whose private pool is post-quantum by design: STARK spend proofs over Poseidon2, X-Wing note
           encryption, and ML-DSA-65 for node identities and the team's checkpoints. Test coins, with no value.
@@ -69,9 +77,29 @@ const Network = () => {
           <dd>
             {s?.target_block_secs ?? 120} seconds on average <span className="scan-muted">· ASERT difficulty</span>
           </dd>
+          <dt>Spend proof</dt>
+          <dd>
+            STARK v4 since block{" "}
+            <Link className="scan-link" to={`/block/${PROOF_V4_HEIGHT}`}>
+              #{formatInteger(PROOF_V4_HEIGHT)}
+            </Link>{" "}
+            <span className="scan-muted">
+              · {formatBytes(PROOF_V4_BYTES.two)} with two notes, {formatBytes(PROOF_V4_BYTES.eight)} with eight; a
+              network upgrade, the chain continued
+            </span>
+          </dd>
+          <dt>Payment fee</dt>
+          <dd>
+            0.0002, 0.0004 or 0.0008 ZKA{" "}
+            <span className="scan-muted">· for two, four or eight notes, the same for every wallet</span>
+          </dd>
           <dt>Block reward</dt>
           <dd>
             12 ZKA <span className="scan-muted">· spendable after {COINBASE_MATURITY} blocks</span>
+          </dd>
+          <dt>Relays</dt>
+          <dd>
+            {RELAYS} <span className="scan-muted">· and n0's; a node uses the fastest, no router ports needed</span>
           </dd>
           <dt>Issued</dt>
           <dd>{s ? `${formatZka(s.issued_atoms)} ZKA of 23,000,000` : "—"}</dd>
@@ -121,9 +149,10 @@ const Network = () => {
         </dl>
       </div>
       <p className="scan-note">
-        <strong>What a checkpoint can and cannot do.</strong> The team's node signs, every 30 blocks, which block is
-        canonical at a height, and nodes never follow a branch that contradicts it. That prevents deep forks. It cannot
-        make an invalid block valid, create coins or spend anyone's: every node still validates every block.
+        <strong>What a checkpoint can and cannot do.</strong> Every 30 blocks, two of the network's three authority
+        keys, on the team's PC and on two servers, sign which block is canonical at a height, and nodes never follow a
+        branch that contradicts it. That prevents deep forks. It cannot make an invalid block valid, create coins or
+        spend anyone's: every node still validates every block.
       </p>
 
       <h2 className="scan-heading">Where this data comes from</h2>

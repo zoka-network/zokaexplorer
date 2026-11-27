@@ -40,7 +40,7 @@ const Index = () => {
   return (
     <Layout>
       <section className="scan-hero">
-        <div className="scan-eyebrow">Zoka Quantic Testnet v3 · STARK</div>
+        <div className="scan-eyebrow">Zoka Quantic Testnet · STARK v4</div>
         <h1 className="scan-title">The explorer of Zoka Quantic.</h1>
         <p className="scan-lede">
           Blocks, transactions, difficulty and the team's checkpoints, read live from a Zoka node. Payments are
@@ -75,7 +75,7 @@ const Index = () => {
         <Stat
           label="Checkpoint"
           value={s?.checkpoint ? `#${formatInteger(s.checkpoint.height)}` : "—"}
-          hint="Signed by the team, Ed25519 + ML-DSA-65"
+          hint="Signed by 2 of 3 authority keys, Ed25519 + ML-DSA-65"
         />
         <Stat label="Mempool" value={s ? formatInteger(s.mempool_transactions) : "—"} hint="Transfers waiting for a block" />
         <Stat
