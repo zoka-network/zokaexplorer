@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import SearchBar from "@/components/SearchBar";
 import { api, ApiError, isBlockHash } from "@/lib/api";
-import { ADDRESS_PREFIX } from "@/lib/config";
+import { ADDRESS_PREFIX, INTEGRATED_PREFIX } from "@/lib/config";
 
 type Outcome = { to: string } | { message: string } | null;
 
@@ -21,6 +21,11 @@ const Search = () => {
     setOutcome(null);
     if (/^#?\d{1,12}$/.test(q)) {
       done({ to: `/block/${q.replace("#", "")}` });
+    } else if (q.startsWith(INTEGRATED_PREFIX)) {
+      done({
+        message:
+          "That is an exchange's deposit address: its wallet's short address plus a customer code. Payments to it are private like any other, so the explorer cannot list them; the exchange sees them in its own wallet.",
+      });
     } else if (q.startsWith(ADDRESS_PREFIX) && q.length <= 64) {
       done({ to: `/address/${q}` });
     } else if (q.startsWith(ADDRESS_PREFIX)) {

@@ -4,6 +4,8 @@
 export const CHAIN_ID = "zoka-quantic-testnet-v3";
 export const NETWORK_LABEL = "Zoka Quantic Testnet";
 export const ADDRESS_PREFIX = "zqtest2";
+// An exchange's deposit address: its short address plus a customer code.
+export const INTEGRATED_PREFIX = "zqtesti2";
 // What `quantic-pq-wallet show-view-key` prints on this network.
 export const VIEW_KEY_PREFIX = "zqtestview2";
 export const INCOMING_VIEW_KEY_PREFIX = "zqtestviewin2";
