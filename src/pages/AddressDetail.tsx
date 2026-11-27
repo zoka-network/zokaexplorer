@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import Copy from "@/components/Copy";
 import Layout from "@/components/Layout";
+import { ZokaIdCard } from "@/components/ZokaId";
 import { api, ApiError } from "@/lib/api";
 import { ZSILENT_RELEASES } from "@/lib/config";
 
@@ -32,6 +33,10 @@ const AddressDetail = () => {
           <p className="scan-notice">The explorer API does not answer right now.</p>
         )}
       </section>
+
+      {/* The ID comes from the short address itself: it exists even before
+          the directory knows it, but not for text that is not an address. */}
+      {status !== 422 && <ZokaIdCard short={address} />}
 
       {lookup.data && (
         <div className="scan-card mt-8">
