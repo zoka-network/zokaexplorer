@@ -149,10 +149,11 @@ const Network = () => {
         </dl>
       </div>
       <p className="scan-note">
-        <strong>What a checkpoint can and cannot do.</strong> Every 30 blocks, two of the network's three authority
-        keys, on the team's PC and on two servers, sign which block is canonical at a height, and nodes never follow a
-        branch that contradicts it. That prevents deep forks. It cannot make an invalid block valid, create coins or
-        spend anyone's: every node still validates every block.
+        <strong>What a checkpoint can and cannot do.</strong> Two of the network's three authority keys, on the team's
+        PC and on two servers, sign which block is canonical at each height once three more blocks are on top of it,
+        and nodes never follow a branch that contradicts it. That prevents deep forks, and, with two agreeing authorities online, a payment is typically final about six
+        minutes after it is mined. It cannot make an invalid block valid, create coins or spend anyone's: every node
+        still validates every block.
       </p>
 
       <h2 className="scan-heading">Where this data comes from</h2>
