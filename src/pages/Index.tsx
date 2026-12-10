@@ -4,12 +4,10 @@ import Layout from "@/components/Layout";
 import LiveStatus from "@/components/LiveStatus";
 import SearchBar from "@/components/SearchBar";
 import { api } from "@/lib/api";
-import { REFRESH_MS, TARGET_BLOCK_SECS } from "@/lib/config";
+import { MAINNET, MAX_SUPPLY_ZKA, NETWORK_LABEL, REFRESH_MS, TARGET_BLOCK_SECS, TICKER } from "@/lib/config";
 import { formatBytes, formatDuration, formatHashrate, formatInteger, formatZka, shortHash, timeAgo } from "@/lib/format";
 import { useRemembered } from "@/lib/live";
 import type { BlockSummary } from "@/lib/types";
-
-const MAX_SUPPLY_ZKA = 23_000_000;
 
 const Stat = ({ label, value, hint }: { label: string; value: string; hint?: string }) => (
   <div className="scan-stat">
@@ -40,7 +38,7 @@ const Index = () => {
   return (
     <Layout>
       <section className="scan-hero">
-        <div className="scan-eyebrow">Zoka Quantic Testnet · STARK v4</div>
+        <div className="scan-eyebrow">{NETWORK_LABEL} · STARK v4</div>
         <h1 className="scan-title">The explorer of Zoka Quantic.</h1>
         <p className="scan-lede">
           Blocks, transactions, difficulty and the team's checkpoints, read live from a Zoka node. Payments are
@@ -69,8 +67,8 @@ const Index = () => {
         />
         <Stat
           label="Issued"
-          value={s ? `${formatZka(s.issued_atoms)} ZKA` : "—"}
-          hint={`of ${formatInteger(MAX_SUPPLY_ZKA)} ZKA`}
+          value={s ? `${formatZka(s.issued_atoms)} ${TICKER}` : "—"}
+          hint={`of ${formatInteger(MAX_SUPPLY_ZKA)} ${TICKER}`}
         />
         <Stat
           label="Checkpoint"
@@ -79,7 +77,7 @@ const Index = () => {
         />
         <Stat label="Mempool" value={s ? formatInteger(s.mempool_transactions) : "—"} hint="Transfers waiting for a block" />
         <Stat
-          label="Short addresses"
+          label={MAINNET ? "Addresses" : "Short addresses"}
           value={s ? formatInteger(s.directory.addresses) : "—"}
           hint="Published in the nodes' directory"
         />
@@ -143,7 +141,7 @@ const Index = () => {
                   {block.transactions_count}
                   {block.private_tx_count > 0 && <span className="scan-chip scan-chip-pink ml-2">{block.private_tx_count} private</span>}
                 </td>
-                <td className="num">{formatZka(block.reward_atoms)} ZKA</td>
+                <td className="num">{formatZka(block.reward_atoms)} {TICKER}</td>
                 <td className="num scan-muted">{formatBytes(block.size_bytes)}</td>
               </tr>
             ))}

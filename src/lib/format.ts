@@ -4,7 +4,8 @@ const grouping = new Intl.NumberFormat("en-US");
 
 export const formatInteger = (value: number) => grouping.format(value);
 
-// ZKA with up to six decimals, without trailing zeros: 12, 0.0002, 5,000,000.
+// Coins (ZKA, or ZOKA on the mainnet) with up to six decimals, without
+// trailing zeros: 12, 0.0002, 5,000,000.
 export function formatZka(atoms: number): string {
   const whole = Math.floor(atoms / ATOMS_PER_ZKA);
   const fraction = atoms % ATOMS_PER_ZKA;

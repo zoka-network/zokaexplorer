@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { handOver, looksLikeViewKey } from "@/lib/viewkey";
+import { ADDRESS_NAME, ADDRESS_PREFIX } from "@/lib/config";
 
 const SearchBar = ({ autoFocus = false }: { autoFocus?: boolean }) => {
   const [query, setQuery] = useState("");
@@ -23,7 +24,7 @@ const SearchBar = ({ autoFocus = false }: { autoFocus?: boolean }) => {
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Block height, block hash or short address (zqtest2…)"
+        placeholder={`Block height, block hash or ${ADDRESS_NAME} (${ADDRESS_PREFIX}…)`}
         aria-label="Search the chain"
         spellCheck={false}
         autoFocus={autoFocus}

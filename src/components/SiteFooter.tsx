@@ -4,6 +4,7 @@ import {
   EXPLORER_REPO,
   FAUCET_URL,
   GITHUB_ORG,
+  MAINNET,
   WALLET_URL,
   X_URL,
   ZOKA_SITE,
@@ -14,17 +15,21 @@ import {
 const SiteFooter = () => (
   <footer className="scan-footer">
     <div className="scan-footer-inner">
-      <span>ZokaScan reads a Zoka node's public API. Test coins, no value.</span>
+      <span>ZokaScan reads a Zoka node's public API.{!MAINNET && " Test coins, no value."}</span>
       <div className="flex flex-wrap items-center gap-5">
         <a href={ZOKA_SITE} target="_blank" rel="noopener noreferrer">
           zoka.network
         </a>
-        <a href={WALLET_URL} target="_blank" rel="noopener noreferrer">
-          Wallet
-        </a>
-        <a href={FAUCET_URL} target="_blank" rel="noopener noreferrer">
-          Faucet
-        </a>
+        {WALLET_URL && (
+          <a href={WALLET_URL} target="_blank" rel="noopener noreferrer">
+            Wallet
+          </a>
+        )}
+        {FAUCET_URL && (
+          <a href={FAUCET_URL} target="_blank" rel="noopener noreferrer">
+            Faucet
+          </a>
+        )}
         <a href={ZSILENT_RELEASES} target="_blank" rel="noopener noreferrer">
           ZSilent
         </a>
