@@ -3,11 +3,13 @@ import { Navigate, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import SearchBar from "@/components/SearchBar";
 import { api, ApiError, isBlockHash } from "@/lib/api";
-import { ADDRESS_PREFIX, INTEGRATED_PREFIX } from "@/lib/config";
+import { ADDRESS_LENGTH, ADDRESS_PREFIX, FULL_PREFIX, INTEGRATED_PREFIX, MAINNET } from "@/lib/config";
 
 type Outcome = { to: string } | { message: string } | null;
 
-// What a query names: a height, a block hash, a payment id or a short address.
+// What a query names: a height, a block hash, a payment id or a short address
+// (on the mainnet, an address: the address page tells a wallet's from an
+// exchange's deposit address, which look alike).
 // A 64-hex string that is not a block is looked up as a payment: the node finds
 // it in its mempool or in its last 720 blocks.
 const Search = () => {
@@ -21,14 +23,20 @@ const Search = () => {
     setOutcome(null);
     if (/^#?\d{1,12}$/.test(q)) {
       done({ to: `/block/${q.replace("#", "")}` });
-    } else if (q.startsWith(INTEGRATED_PREFIX)) {
+    } else if (MAINNET && q.startsWith(FULL_PREFIX)) {
+      done({
+        message: `That is a full payment key. Search its address (${ADDRESS_LENGTH} characters, ${ADDRESS_PREFIX}…), the one wallets show and share.`,
+      });
+    } else if (MAINNET && q.startsWith(ADDRESS_PREFIX) && q.length === ADDRESS_LENGTH) {
+      done({ to: `/address/${q}` });
+    } else if (!MAINNET && q.startsWith(INTEGRATED_PREFIX)) {
       done({
         message:
           "That is an exchange's deposit address: its wallet's short address plus a customer code. Payments to it are private like any other, so the explorer cannot list them; the exchange sees them in its own wallet.",
       });
-    } else if (q.startsWith(ADDRESS_PREFIX) && q.length <= 64) {
+    } else if (!MAINNET && q.startsWith(ADDRESS_PREFIX) && q.length <= 64) {
       done({ to: `/address/${q}` });
-    } else if (q.startsWith(ADDRESS_PREFIX)) {
+    } else if (!MAINNET && q.startsWith(ADDRESS_PREFIX)) {
       done({
         message:
           "That is a full address. Search its short form (57 characters, zqtest2…), the one wallets show and share.",
@@ -62,7 +70,9 @@ const Search = () => {
             );
         });
     } else {
-      done({ message: "Search a block height, a block hash (64 hex characters) or a short address (zqtest2…)." });
+      done({
+        message: `Search a block height, a block hash (64 hex characters) or ${MAINNET ? "an address" : "a short address"} (${ADDRESS_PREFIX}…).`,
+      });
     }
     return () => {
       cancelled = true;

@@ -29,21 +29,57 @@ export class Scanner {
     next(): number;
 }
 
+/**
+ * `"full"`, `"short"` (on the mainnet: a wallet's own address, code 0),
+ * `"integrated"` (an exchange's deposit address) or `""` for none of
+ * `network`'s.
+ */
+export function addressKind(text: string, network: number): string;
+
+/**
+ * The wallet address inside an exchange's deposit address; `""` if `text`
+ * is not one.
+ */
+export function integratedShort(text: string, network: number): string;
+
+/**
+ * The customer code of an exchange's deposit address, in decimal (a `u64`
+ * does not fit a JavaScript number); `""` if `text` is not one.
+ */
+export function integratedTag(text: string, network: number): string;
+
+/**
+ * The coin's symbol on `network`: `ZOKA` on the mainnet, `ZKA` elsewhere.
+ */
+export function ticker(network: number): string;
+
+/**
+ * What the Zoka ID of `text` is made from (`docs/ZOKA-ID.md`): on the
+ * mainnet the whole address, customer code included; elsewhere the short
+ * address. `""` if `text` is not an address of `network`.
+ */
+export function zokaIdInput(text: string, network: number): string;
+
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_scanner_free: (a: number, b: number) => void;
+    readonly addressKind: (a: number, b: number, c: number) => [number, number];
+    readonly integratedShort: (a: number, b: number, c: number) => [number, number];
+    readonly integratedTag: (a: number, b: number, c: number) => [number, number];
     readonly scanner_add_page: (a: number, b: number, c: number) => [number, number, number];
     readonly scanner_address: (a: number) => [number, number, number, number];
     readonly scanner_balance: (a: number) => [number, number];
     readonly scanner_new: (a: number, b: number, c: number) => [number, number, number];
     readonly scanner_next: (a: number) => number;
+    readonly ticker: (a: number) => [number, number];
+    readonly zokaIdInput: (a: number, b: number, c: number) => [number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
-    readonly __externref_table_dealloc: (a: number) => void;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

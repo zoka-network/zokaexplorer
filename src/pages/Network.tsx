@@ -8,10 +8,14 @@ import { api } from "@/lib/api";
 import {
   API_URL,
   COINBASE_MATURITY,
+  MAINNET,
+  MAX_SUPPLY_ZKA,
+  NETWORK_LABEL,
   PROOF_V4_BYTES,
   PROOF_V4_HEIGHT,
   REFRESH_MS,
   RELAYS,
+  TICKER,
   ZOKA_SITE,
 } from "@/lib/config";
 import { formatBytes, formatInteger, formatZka } from "@/lib/format";
@@ -54,10 +58,11 @@ const Network = () => {
     <Layout title="Network">
       <section className="scan-hero">
         <div className="scan-eyebrow">Network</div>
-        <h1 className="scan-title">Zoka Quantic Testnet.</h1>
+        <h1 className="scan-title">{NETWORK_LABEL}.</h1>
         <p className="scan-lede">
           A chain whose private pool is post-quantum by design: STARK spend proofs over Poseidon2, X-Wing note
-          encryption, and ML-DSA-65 for node identities and the team's checkpoints. Test coins, with no value.
+          encryption, and ML-DSA-65 for node identities and the team's checkpoints.
+          {!MAINNET && " Test coins, with no value."}
         </p>
         <LiveStatus status={status} />
       </section>
@@ -84,25 +89,25 @@ const Network = () => {
               #{formatInteger(PROOF_V4_HEIGHT)}
             </Link>{" "}
             <span className="scan-muted">
-              · {formatBytes(PROOF_V4_BYTES.two)} with two notes, {formatBytes(PROOF_V4_BYTES.eight)} with eight; a
-              network upgrade, the chain continued
+              · {formatBytes(PROOF_V4_BYTES.two)} with two notes, {formatBytes(PROOF_V4_BYTES.eight)} with eight
+              {MAINNET ? "; from the first block" : "; a network upgrade, the chain continued"}
             </span>
           </dd>
           <dt>Payment fee</dt>
           <dd>
-            0.0002, 0.0004 or 0.0008 ZKA{" "}
+            0.0002, 0.0004 or 0.0008 {TICKER}{" "}
             <span className="scan-muted">· for two, four or eight notes, the same for every wallet</span>
           </dd>
           <dt>Block reward</dt>
           <dd>
-            12 ZKA <span className="scan-muted">· spendable after {COINBASE_MATURITY} blocks</span>
+            12 {TICKER} <span className="scan-muted">· spendable after {COINBASE_MATURITY} blocks</span>
           </dd>
           <dt>Relays</dt>
           <dd>
             {RELAYS} <span className="scan-muted">· and n0's; a node uses the fastest, no router ports needed</span>
           </dd>
           <dt>Issued</dt>
-          <dd>{s ? `${formatZka(s.issued_atoms)} ZKA of 23,000,000` : "—"}</dd>
+          <dd>{s ? `${formatZka(s.issued_atoms)} ${TICKER} of ${formatInteger(MAX_SUPPLY_ZKA)}` : "—"}</dd>
           <dt>Notes</dt>
           <dd>{s ? formatInteger(s.notes) : "—"}</dd>
           <dt>Explorer node</dt>

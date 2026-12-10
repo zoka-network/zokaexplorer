@@ -3,9 +3,13 @@
 // latest checkpoint never changes and the node marks it immutable, so it leaves
 // the team's PC once per data center instead of once per visitor. Anything
 // else, the last page above all, goes straight through.
-const API = "https://api.zokascan.cc";
+//
+// The testnet's API unless the Pages project sets ZOKA_API (a mainnet
+// explorer reads its own node; its build also points the page there).
+const TESTNET_API = "https://api.zokascan.cc";
 
-export async function onRequestGet({ request, waitUntil }) {
+export async function onRequestGet({ request, waitUntil, env }) {
+  const API = (env && env.ZOKA_API) || TESTNET_API;
   const query = new URL(request.url).search;
   const upstream = new Request(`${API}/scan${query}`, {
     headers: { accept: "application/octet-stream" },

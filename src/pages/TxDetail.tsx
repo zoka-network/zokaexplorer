@@ -4,7 +4,7 @@ import Copy from "@/components/Copy";
 import Layout from "@/components/Layout";
 import SearchBar from "@/components/SearchBar";
 import { api } from "@/lib/api";
-import { COINBASE_MATURITY } from "@/lib/config";
+import { COINBASE_MATURITY, TICKER } from "@/lib/config";
 import { formatBytes, formatInteger, formatUtc, formatZka, timeAgo } from "@/lib/format";
 
 // The node keeps no index by transaction id yet, so a transaction is found
@@ -72,11 +72,11 @@ const TxDetail = () => {
               <dd>
                 {tx.kind === "coinbase" ? (
                   <>
-                    {formatZka(b.reward_atoms)} ZKA{" "}
+                    {formatZka(b.reward_atoms)} {TICKER}{" "}
                     <span className="scan-muted">· spendable after {COINBASE_MATURITY} blocks</span>
                   </>
                 ) : (
-                  `${formatZka(tx.fee_atoms)} ZKA`
+                  `${formatZka(tx.fee_atoms)} ${TICKER}`
                 )}
               </dd>
               <dt>Size</dt>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { ApiError } from "@/lib/api";
-import { COINBASE_MATURITY, INCOMING_VIEW_KEY_PREFIX, VIEW_KEY_PREFIX } from "@/lib/config";
+import { COINBASE_MATURITY, INCOMING_VIEW_KEY_PREFIX, TICKER, VIEW_KEY_PREFIX } from "@/lib/config";
 import { formatInteger, formatZka, shortHash } from "@/lib/format";
 import type { WalletBalance, WalletReceipts } from "@/lib/types";
 import { looksLikeViewKey, scanWallet, takeHandedOver, type ScanProgress, type WalletView } from "@/lib/viewkey";
@@ -53,7 +53,7 @@ const changeOf = (balance: WalletBalance) => balance.sent.reduce((sum, s) => sum
 const Figure = ({ label, atoms, hint }: { label: string; atoms: number; hint?: string }) => (
   <div className="scan-stat">
     <div className="scan-label">{label}</div>
-    <div className="scan-stat-value">{formatZka(atoms)} ZKA</div>
+    <div className="scan-stat-value">{formatZka(atoms)} {TICKER}</div>
     {hint && <div className="scan-stat-hint">{hint}</div>}
   </div>
 );
@@ -205,7 +205,7 @@ const Wallet = () => {
               <div className="scan-label">Payments</div>
               <div className="scan-stat-value">{formatInteger(history.length)}</div>
               <div className="scan-stat-hint">
-                {formatZka(balance.received_atoms - changeOf(balance))} ZKA in, {formatZka(balance.sent_atoms - changeOf(balance))} ZKA
+                {formatZka(balance.received_atoms - changeOf(balance))} ZKA in, {formatZka(balance.sent_atoms - changeOf(balance))} {TICKER}
                 out
               </div>
             </div>
@@ -251,7 +251,7 @@ const Wallet = () => {
                     </td>
                     <td className="num">
                       {row.amount < 0 ? "−" : "+"}
-                      {formatZka(Math.abs(row.amount))} ZKA
+                      {formatZka(Math.abs(row.amount))} {TICKER}
                     </td>
                     <td className="num scan-muted">{row.fee ? formatZka(row.fee) : "—"}</td>
                     <td className="scan-muted scan-memo">{row.memo || "—"}</td>

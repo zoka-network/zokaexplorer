@@ -1,5 +1,5 @@
 import Layout from "@/components/Layout";
-import { API_URL, EXPLORER_REPO } from "@/lib/config";
+import { ADDRESS_PREFIX, API_URL, EXPLORER_REPO, FULL_NAME, MAINNET, TICKER } from "@/lib/config";
 
 interface Endpoint {
   method?: "GET" | "POST";
@@ -38,11 +38,11 @@ const ENDPOINTS: Endpoint[] = [
   },
   {
     path: "/supply",
-    what: "Issued and maximum supply, the premine of block 1 and the next block's subsidy, in atoms (1 ZKA = 1,000,000 atoms).",
+    what: `Issued and maximum supply, the premine of block 1 and the next block's subsidy, in atoms (1 ${TICKER} = 1,000,000 atoms).`,
   },
   {
     path: "/supply/total",
-    what: "The issued supply in ZKA, as plain text, for listing sites.",
+    what: `The issued supply in ${TICKER}, as plain text, for listing sites.`,
     example: "5135720.000000",
   },
   {
@@ -59,7 +59,7 @@ const ENDPOINTS: Endpoint[] = [
   },
   {
     path: "/address/{short}",
-    what: "The full address behind a short one (zqtest2…), if the explorer node's directory has it.",
+    what: `The ${FULL_NAME} behind ${MAINNET ? "an address" : "a short one"} (${ADDRESS_PREFIX}…), if the explorer node's directory has it.`,
   },
   {
     path: "/checkpoint",

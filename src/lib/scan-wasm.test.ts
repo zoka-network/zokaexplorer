@@ -4,7 +4,15 @@ import { readFileSync } from "node:fs";
 import { Buffer } from "node:buffer";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { initSync, Scanner } from "./scan-wasm/zoka_pq_scan_wasm.js";
+import {
+  addressKind,
+  initSync,
+  integratedShort,
+  integratedTag,
+  Scanner,
+  ticker,
+  zokaIdInput,
+} from "./scan-wasm/zoka_pq_scan_wasm.js";
 import fixture from "../test/fixtures/incoming.json";
 
 // Read from disk: under the DOM test environment `import.meta.url` is not a
@@ -65,5 +73,31 @@ describe("the real view-key scanner", () => {
       finally { scanner.free(); }
     }
     expect(() => new Scanner(fixture.address, 2)).toThrow("view key");
+  });
+});
+
+// zoka-pq-pool's fixed vectors (integrated.rs, mod vector): seed [2; 32].
+const MAINNET = "ZQ2ywrjCmqnKp8qSKRny1NtswTYki31scU9nqPJCKZuvzHvpP4AHbwYzSNheS9c";
+const MAINNET_TAG_42 = "ZQ2ywrjCmqnKp8qSKRny1NtswTYki31scU9nqPJCKZuvzHvpP4AHbwYzX6arr8v";
+const SHORT = "zqtest22m1iDEYKpaemBFZMVj2k1SAzEV9BGL1uFXRZVABUrvAYuHQRbj";
+const TAG_42 = "zqtesti23jYjdoHfKWvz5DDUPwYYXACN7eAWX8qdEVQRw5uAGAeCskj7rGtZtrKFb16E2";
+
+describe("addresses read by the scan WebAssembly", () => {
+  it("tells a mainnet wallet's address from an exchange's deposit address", () => {
+    expect([MAINNET.length, MAINNET_TAG_42.length]).toEqual([63, 63]);
+    expect(addressKind(MAINNET, 1)).toBe("short");
+    expect(addressKind(MAINNET_TAG_42, 1)).toBe("integrated");
+    expect(integratedShort(MAINNET_TAG_42, 1)).toBe(MAINNET);
+    expect(integratedTag(MAINNET_TAG_42, 1)).toBe("42");
+    expect(zokaIdInput(MAINNET_TAG_42, 1)).toBe(MAINNET_TAG_42);
+    expect(addressKind(MAINNET, 2)).toBe("");
+    expect(ticker(1)).toBe("ZOKA");
+  });
+
+  it("reads the testnet as before", () => {
+    expect(addressKind(SHORT, 2)).toBe("short");
+    expect(addressKind(TAG_42, 2)).toBe("integrated");
+    expect(zokaIdInput(TAG_42, 2)).toBe(SHORT);
+    expect(ticker(2)).toBe("ZKA");
   });
 });

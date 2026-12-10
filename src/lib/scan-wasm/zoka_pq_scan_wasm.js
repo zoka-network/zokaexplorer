@@ -92,6 +92,114 @@ export class Scanner {
     }
 }
 if (Symbol.dispose) Scanner.prototype[Symbol.dispose] = Scanner.prototype.free;
+
+/**
+ * `"full"`, `"short"` (on the mainnet: a wallet's own address, code 0),
+ * `"integrated"` (an exchange's deposit address) or `""` for none of
+ * `network`'s.
+ * @param {string} text
+ * @param {number} network
+ * @returns {string}
+ */
+export function addressKind(text, network) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.addressKind(ptr0, len0, network);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+
+/**
+ * The wallet address inside an exchange's deposit address; `""` if `text`
+ * is not one.
+ * @param {string} text
+ * @param {number} network
+ * @returns {string}
+ */
+export function integratedShort(text, network) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.integratedShort(ptr0, len0, network);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+
+/**
+ * The customer code of an exchange's deposit address, in decimal (a `u64`
+ * does not fit a JavaScript number); `""` if `text` is not one.
+ * @param {string} text
+ * @param {number} network
+ * @returns {string}
+ */
+export function integratedTag(text, network) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.integratedTag(ptr0, len0, network);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+
+/**
+ * The coin's symbol on `network`: `ZOKA` on the mainnet, `ZKA` elsewhere.
+ * @param {number} network
+ * @returns {string}
+ */
+export function ticker(network) {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.ticker(network);
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
+ * What the Zoka ID of `text` is made from (`docs/ZOKA-ID.md`): on the
+ * mainnet the whole address, customer code included; elsewhere the short
+ * address. `""` if `text` is not an address of `network`.
+ * @param {string} text
+ * @param {number} network
+ * @returns {string}
+ */
+export function zokaIdInput(text, network) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.zokaIdInput(ptr0, len0, network);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,

@@ -4,6 +4,7 @@ import Copy from "@/components/Copy";
 import Layout from "@/components/Layout";
 import { api, ApiError } from "@/lib/api";
 import { formatBytes, formatHashrate, formatInteger, formatUtc, formatZka, shortHash, timeAgo } from "@/lib/format";
+import { TICKER } from "@/lib/config";
 
 const BlockDetail = () => {
   const { id = "" } = useParams();
@@ -59,7 +60,7 @@ const BlockDetail = () => {
               </dd>
               <dt>Reward</dt>
               <dd>
-                {formatZka(b.reward_atoms)} ZKA
+                {formatZka(b.reward_atoms)} {TICKER}
                 {b.height === 1 && <span className="scan-muted"> · the team allocation at genesis</span>}
                 {b.fees_atoms > 0 && <span className="scan-muted"> · includes {formatZka(b.fees_atoms)} ZKA of fees</span>}
               </dd>
@@ -108,7 +109,7 @@ const BlockDetail = () => {
                     </td>
                     <td className="num">{tx.inputs}</td>
                     <td className="num">{tx.outputs}</td>
-                    <td className="num">{tx.kind === "coinbase" ? "—" : `${formatZka(tx.fee_atoms)} ZKA`}</td>
+                    <td className="num">{tx.kind === "coinbase" ? "—" : `${formatZka(tx.fee_atoms)} ${TICKER}`}</td>
                     <td className="num scan-muted">{formatBytes(tx.size_bytes)}</td>
                   </tr>
                 ))}
