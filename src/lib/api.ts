@@ -9,6 +9,7 @@ import type {
   RecentBlocks,
   Supply,
   TransactionStatus,
+  TreasuryReport,
 } from "./types";
 
 export class ApiError extends Error {
@@ -83,6 +84,8 @@ export const api = {
   stats: (count = 720) => request<BlockStats>(`/blocks/stats?count=${count}`),
   history: () => request<NetworkHistory>("/network/history"),
   supply: () => request<Supply>("/supply"),
+  // 404 on a network without a published treasury.
+  treasury: () => request<TreasuryReport>("/treasury"),
   // The encrypted outputs of up to 100 blocks from `from`, for the view-key
   // scanner. Every visitor downloads the same pages.
   scanPage: (from: number) =>
