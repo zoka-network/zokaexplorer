@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { TreasuryView } from "./Treasury";
+import { DevelopmentSchedule, TreasuryView } from "./Treasury";
+import { addMonths, developmentSchedule } from "@/lib/schedule";
 import type { TreasuryReport } from "@/lib/types";
 import { takeHandedOver } from "@/lib/viewkey";
 
@@ -64,5 +65,37 @@ describe("the treasury page", () => {
   it("says so while the explorer's node is still reading", () => {
     show({ ...report, scanning: true });
     expect(screen.getByRole("status")).toHaveTextContent(/still reading the treasury/);
+  });
+});
+
+describe("Development's schedule", () => {
+  const Z = 1_000_000;
+  // 15 February 2027, 18:00 UTC.
+  const opening = Date.UTC(2027, 1, 15, 18) / 1000;
+
+  it("counts calendar months, and the 31st falls on the month's last day", () => {
+    const jan31 = Date.UTC(2027, 0, 31) / 1000;
+    expect(new Date(addMonths(jan31, 1) * 1000).toISOString()).toBe("2027-02-28T00:00:00.000Z");
+    expect(developmentSchedule(2_000_000 * Z, opening, addMonths(opening, 1) - 1).months).toBe(0);
+    expect(developmentSchedule(2_000_000 * Z, opening, addMonths(opening, 1)).months).toBe(1);
+    expect(developmentSchedule(0, opening, addMonths(opening, 40)).months).toBe(24);
+  });
+
+  it("releases nothing while the premine is still whole, and 500,000 at launch", () => {
+    expect(developmentSchedule(5_000_000 * Z, opening, opening + 60)).toMatchObject({ released: 0, ahead: 0 });
+    // After the three payments of the split, with their fees.
+    const launch = developmentSchedule(2_000_000 * Z - 600, opening, opening + 600);
+    expect(launch).toMatchObject({ released: 500_000 * Z + 600, allowed: 500_000 * Z, ahead: 0 });
+  });
+
+  it("says when Development released more than the steps due", () => {
+    const three = addMonths(opening, 3) + 60;
+    expect(developmentSchedule(1_750_000 * Z, opening, three).ahead).toBe(0);
+    const early = developmentSchedule(1_800_000 * Z, opening, addMonths(opening, 1) + 60);
+    expect(early.allowed).toBe(583_333_330_000);
+    expect(early.ahead).toBe(700_000 * Z - 583_333_330_000 - Z);
+    render(<DevelopmentSchedule balance={1_800_000 * Z} opening={opening} now={addMonths(opening, 1) + 60} />);
+    expect(screen.getByText(/Ahead of the schedule by 116,665.67/)).toBeInTheDocument();
+    expect(screen.getByText(/on 15 Apr 2027/)).toBeInTheDocument();
   });
 });
