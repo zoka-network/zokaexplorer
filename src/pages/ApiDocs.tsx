@@ -46,6 +46,25 @@ const ENDPOINTS: Endpoint[] = [
     example: "5135720.000000",
   },
   {
+    path: "/supply/circulating",
+    what: `The circulating supply in ${TICKER}, as plain text: what has been issued minus what the published treasury wallets hold. While the node reads the treasury for the first time it answers 503.`,
+  },
+  {
+    path: "/supply/max",
+    what: `The most ${TICKER} there will ever be, as plain text.`,
+    example: "23000000",
+  },
+  {
+    path: "/mining",
+    what: "For mining calculators and pool lists: the next block's difficulty (expected hashes), the hashrate measured over the last 180 blocks, their average time, the block reward and the XMRig algorithm (rx/0).",
+    example:
+      '{"difficulty":65536,"difficulty_bits":16,"network_hashrate_hps":561,"average_block_secs":118.4,"block_reward_atoms":12000000,"xmrig_algo":"rx/0",…}',
+  },
+  {
+    path: "/treasury",
+    what: "The treasury wallets the team publishes with their full view keys: address, view key, balance and latest movements, and the totals held, issued and circulating. 404 on a network without a published treasury.",
+  },
+  {
     path: "/network/history",
     what: "The explorer node's peers, height and the network's difficulty, sampled every 5 minutes for the last 24 hours.",
   },
@@ -67,7 +86,7 @@ const ENDPOINTS: Endpoint[] = [
   },
   {
     path: "/transactions/{txid}",
-    what: "Where a payment is: pending in the explorer node's mempool, or confirmed in one of its last 720 blocks (about a day), with that block. Nothing about who paid whom or how much.",
+    what: "Where a payment is: pending in the explorer node's mempool, or confirmed, with its block. A node with a transaction index finds it at any height; without one, in its last 720 blocks (about a day). Nothing about who paid whom or how much.",
     example:
       '{"txid":"0f8a8e7c…","status":"confirmed","height":10642,"block_hash":"644f6a99…","confirmations":673}',
   },
@@ -140,7 +159,8 @@ const ApiDocs = () => (
     <pre className="scan-code">{`curl ${API_URL}/status
 curl ${API_URL}/blocks/10642/summary
 curl "${API_URL}/blocks/stats?count=30"
-curl ${API_URL}/supply/total`}</pre>
+curl ${API_URL}/supply/total
+curl ${API_URL}/mining`}</pre>
     <p className="scan-note">
       <strong>What the API cannot tell.</strong> Balances and who paid whom: the chain does not say. A wallet's own
       balance is found with its view key, opened where the key is (see My wallet). The explorer's code is at{" "}
