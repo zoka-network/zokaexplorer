@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import Network from "./pages/Network.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Search from "./pages/Search.tsx";
+import Treasury from "./pages/Treasury.tsx";
 import TxDetail from "./pages/TxDetail.tsx";
 import Wallet from "./pages/Wallet.tsx";
 
@@ -21,6 +22,7 @@ const App = () => (
         <Route path="/" element={<Index />} />
         <Route path="/network" element={<Network />} />
         <Route path="/wallet" element={<Wallet />} />
+        <Route path="/treasury" element={<Treasury />} />
         <Route path="/api" element={<ApiDocs />} />
         <Route path="/block/:id" element={<BlockDetail />} />
         <Route path="/tx/:txid" element={<TxDetail />} />

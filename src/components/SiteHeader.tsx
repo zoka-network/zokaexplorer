@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { NETWORK_LABEL, ZOKA_SITE } from "@/lib/config";
+import { MAINNET, NETWORK_LABEL, ZOKA_SITE } from "@/lib/config";
 
 const SiteHeader = () => (
   <header className="scan-header">
@@ -14,6 +14,7 @@ const SiteHeader = () => (
         </NavLink>
         <NavLink to="/network">Network</NavLink>
         <NavLink to="/wallet">My wallet</NavLink>
+        {MAINNET && <NavLink to="/treasury">Treasury</NavLink>}
         <NavLink to="/api">API</NavLink>
         <a className="scan-links-external" href={ZOKA_SITE} target="_blank" rel="noopener noreferrer">
           zoka.network ↗

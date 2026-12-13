@@ -119,6 +119,10 @@ export interface Supply {
   height: number;
   issued_atoms: number;
   issued_zka: string;
+  // Null while a node with a published treasury reads it for the first time.
+  circulating_atoms?: number | null;
+  circulating_height?: number | null;
+  treasury?: boolean;
   max_supply_atoms: number;
   max_supply_zka: string;
   premine_atoms: number;
@@ -165,4 +169,40 @@ export interface WalletReceipts {
   immature_atoms: number;
   change_atoms: number;
   received: (ReceivedNote & { change: boolean })[];
+}
+
+// The treasury wallets the team publishes with their full view keys, as the
+// explorer's node reads them (`GET /treasury`, node 5.4.0 and later).
+export interface TreasuryMovement {
+  height: number;
+  txid: string;
+  direction: "in" | "out";
+  coinbase?: boolean;
+  atoms: number;
+  paid_atoms?: number;
+  change_atoms?: number;
+  fee_atoms?: number;
+}
+
+export interface TreasuryWallet {
+  label: string;
+  note: string;
+  address: string;
+  view_key: string;
+  balance_atoms: number;
+  received_atoms: number;
+  sent_atoms: number;
+  // Change: what went out and came back in the same payment.
+  change_atoms: number;
+  recent: TreasuryMovement[];
+}
+
+export interface TreasuryReport {
+  height: number;
+  scanning: boolean;
+  held_atoms: number;
+  issued_atoms: number;
+  circulating_atoms: number;
+  depth: number;
+  wallets: TreasuryWallet[];
 }
