@@ -15,9 +15,11 @@ describe("the footer", () => {
     }
   });
 
-  it("links the testnet's web wallet and faucet", () => {
+  it("links the testnet's other sites", () => {
     render(<SiteFooter />);
-    expect(screen.getByRole("link", { name: "Wallet" })).toHaveAttribute("href", "https://wallet.zoka.network");
-    expect(screen.getByRole("link", { name: "Faucet" })).toHaveAttribute("href", "https://faucet.zoka.network");
+    expect(screen.getByRole("link", { name: "zoka.network ↗" })).toHaveAttribute("href", "https://zoka.network");
+    expect(screen.getByRole("link", { name: "Web wallet ↗" })).toHaveAttribute("href", "https://wallet.zoka.network");
+    expect(screen.getByRole("link", { name: "Mining pool ↗" })).toHaveAttribute("href", "https://testnet-pool.zoka.network");
+    expect(screen.getByRole("link", { name: "Faucet ↗" })).toHaveAttribute("href", "https://faucet.zoka.network");
   });
 });
