@@ -14,7 +14,7 @@ const ENDPOINTS: Endpoint[] = [
     path: "/status",
     what: "The chain tip, issued supply, the next block's difficulty and estimated hashrate, the latest checkpoint, the explorer node's peers and its version.",
     example:
-      '{"chain_id":"zoka-quantic-testnet-v3","height":11311,"next_difficulty_bits":16,"hashrate_estimate_hps":831,"node_version":"5.1.1",…}',
+      '{"chain_id":"zoka-quantic-testnet-v3","height":29420,"next_difficulty_bits":18,"hashrate_estimate_hps":3880,"node_version":"5.4.1",…}',
   },
   {
     path: "/blocks/recent?count=N",
@@ -34,7 +34,7 @@ const ENDPOINTS: Endpoint[] = [
     path: "/blocks/stats?count=N&before=H",
     what: "Per-block figures for charts, oldest first: time, interval, difficulty bits, estimated hashrate, transactions and size. Up to 720 blocks, ending before H (default: the tip).",
     example:
-      '{"height":11311,"blocks":[{"height":11310,"timestamp":1795792438,"interval_secs":163,"difficulty_bits":16,…}]}',
+      '{"height":29420,"blocks":[{"height":29419,"timestamp":1797957185,"interval_secs":187,"difficulty_bits":18,…}]}',
   },
   {
     path: "/supply",

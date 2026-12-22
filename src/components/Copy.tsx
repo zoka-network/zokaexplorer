@@ -17,7 +17,7 @@ const Copy = ({ value, label = "Copy" }: { value: string; label?: string }) => {
     <button
       type="button"
       onClick={copy}
-      className="ml-2 inline-flex align-middle text-[#8d8492] hover:text-[#f2abd0]"
+      className="ml-2 inline-flex align-middle text-[#94949c] hover:text-[#f4f4f5]"
       aria-label={done ? "Copied" : label}
       title={done ? "Copied" : label}
     >

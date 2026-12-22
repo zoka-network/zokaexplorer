@@ -89,9 +89,9 @@ const Index = () => {
           <div className="scan-card p-4" style={{ height: 220 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={gaps} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-                <XAxis dataKey="height" tick={{ fill: "#8d8492", fontSize: 10 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="height" tick={{ fill: "#94949c", fontSize: 10 }} axisLine={false} tickLine={false} />
                 <YAxis
-                  tick={{ fill: "#8d8492", fontSize: 10 }}
+                  tick={{ fill: "#94949c", fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                   width={40}
@@ -99,7 +99,7 @@ const Index = () => {
                 />
                 <Tooltip
                   cursor={{ fill: "#f2abd010" }}
-                  contentStyle={{ background: "#0a0709", border: "1px solid #302a33", fontSize: 12 }}
+                  contentStyle={{ background: "#09090b", border: "1px solid #303034", fontSize: 12 }}
                   labelFormatter={(height) => `Block #${height}`}
                   formatter={(seconds: number) => [formatDuration(seconds), "after the previous one"]}
                 />

@@ -69,9 +69,10 @@ export const DISCORD = "https://discord.gg/uZRPcNb3m7";
 // GitHub, X and Discord, as in the footer of zoka.network.
 export const GITHUB_ORG = "https://github.com/zoka-network";
 export const X_URL = "https://x.com/zokanetwork";
-// The testnet's other two public pages, linked from the footer (the faucet
-// stays on the testnet; the mainnet wallet gets its own site).
+// The testnet's other public sites, linked from the footer (the faucet and the
+// pool stay on the testnet; the mainnet wallet gets its own site).
 export const WALLET_URL = MAINNET
   ? ((import.meta.env.VITE_ZOKA_WALLET as string | undefined) ?? "").trim()
   : "https://wallet.zoka.network";
+export const POOL_URL = MAINNET ? "" : "https://testnet-pool.zoka.network";
 export const FAUCET_URL = MAINNET ? "" : "https://faucet.zoka.network";
