@@ -35,7 +35,7 @@ interface Props {
   stale?: boolean;
 }
 
-const AXIS = { fill: "#8d8492", fontSize: 10 };
+const AXIS = { fill: "#94949c", fontSize: 10 };
 const GRID = "#1d1a20";
 
 // One series per chart: its title names it, so no legend. Every chart has a
@@ -44,8 +44,8 @@ const ChartCard = ({ title, hint, data, kind, xName, yName, formatX, formatY, re
   const [table, setTable] = useState(false);
   const tooltip = (
     <Tooltip
-      cursor={kind === "line" ? { stroke: "#5a4f60", strokeWidth: 1 } : { fill: "#f2abd00d" }}
-      contentStyle={{ background: "#0a0709", border: "1px solid #302a33", fontSize: 12, color: "#e6e0e8" }}
+      cursor={kind === "line" ? { stroke: "#5a5a62", strokeWidth: 1 } : { fill: "#f2abd00d" }}
+      contentStyle={{ background: "#09090b", border: "1px solid #303034", fontSize: 12, color: "#e4e4e7" }}
       labelFormatter={(x) => formatX(Number(x))}
       formatter={(y) => [formatY(Number(y)), yName]}
     />
@@ -56,7 +56,7 @@ const ChartCard = ({ title, hint, data, kind, xName, yName, formatX, formatY, re
       <XAxis
         dataKey="x"
         tick={AXIS}
-        axisLine={{ stroke: "#302a33" }}
+        axisLine={{ stroke: "#303034" }}
         tickLine={false}
         tickFormatter={(x) => formatX(Number(x))}
         minTickGap={28}
@@ -65,7 +65,7 @@ const ChartCard = ({ title, hint, data, kind, xName, yName, formatX, formatY, re
       {reference && (
         <ReferenceLine
           y={reference.y}
-          stroke="#8d8492"
+          stroke="#94949c"
           strokeWidth={1}
           label={{ value: reference.label, position: "insideTopLeft", fill: "#a49aa8", fontSize: 10 }}
         />
