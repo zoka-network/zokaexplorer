@@ -4,32 +4,39 @@ import {
   EXPLORER_REPO,
   FAUCET_URL,
   GITHUB_ORG,
+  NETWORK_LABEL,
+  POOL_URL,
   WALLET_URL,
   X_URL,
   ZOKA_SITE,
   ZSILENT_RELEASES,
 } from "@/lib/config";
 
-// The same networks and marks as the footer of zoka.network.
+// The pattern of every Zoka Quantic site: the site and its network, the other
+// sites in the order of zoka.network's Ecosystem menu, then the same networks
+// and marks as the footer of zoka.network.
 const SiteFooter = () => (
   <footer className="scan-footer">
     <div className="scan-footer-inner">
-      <span>ZokaScan reads a Zoka node's public API. Test coins, no value.</span>
-      <div className="flex flex-wrap items-center gap-5">
+      <span>ZokaScan · {NETWORK_LABEL} · test coins only</span>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <a href={ZOKA_SITE} target="_blank" rel="noopener noreferrer">
-          zoka.network
+          zoka.network ↗
         </a>
         <a href={WALLET_URL} target="_blank" rel="noopener noreferrer">
-          Wallet
+          Web wallet ↗
+        </a>
+        <a href={POOL_URL} target="_blank" rel="noopener noreferrer">
+          Mining pool ↗
         </a>
         <a href={FAUCET_URL} target="_blank" rel="noopener noreferrer">
-          Faucet
+          Faucet ↗
         </a>
         <a href={ZSILENT_RELEASES} target="_blank" rel="noopener noreferrer">
-          ZSilent
+          ZSilent ↗
         </a>
         <a href={EXPLORER_REPO} target="_blank" rel="noopener noreferrer">
-          Source
+          Source code ↗
         </a>
       </div>
       <div className="scan-socials">
