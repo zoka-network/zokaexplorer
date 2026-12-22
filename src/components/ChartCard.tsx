@@ -36,7 +36,7 @@ interface Props {
 }
 
 const AXIS = { fill: "#94949c", fontSize: 10 };
-const GRID = "#1d1a20";
+const GRID = "#1d1d20";
 
 // One series per chart: its title names it, so no legend. Every chart has a
 // table twin, so that no value is reachable only by hovering.
@@ -67,7 +67,7 @@ const ChartCard = ({ title, hint, data, kind, xName, yName, formatX, formatY, re
           y={reference.y}
           stroke="#94949c"
           strokeWidth={1}
-          label={{ value: reference.label, position: "insideTopLeft", fill: "#a49aa8", fontSize: 10 }}
+          label={{ value: reference.label, position: "insideTopLeft", fill: "#a1a1aa", fontSize: 10 }}
         />
       )}
     </>

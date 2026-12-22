@@ -112,12 +112,12 @@
 .scan-facts dt:last-of-type, .scan-facts dd:last-of-type { border-bottom: 0; }
 
 /* Chips */
-.scan-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid #3a3a40; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #c9bfcd; }
+.scan-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid #3a3a40; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #c9c9d0; }
 .scan-chip-pink { border-color: #f4f4f560; color: #f4f4f5; }
 .scan-chip-amber { border-color: #e3b55c60; color: #e3b55c; }
 
 /* Explanations */
-.scan-note { margin-top: 22px; padding: 18px 20px; border: 1px solid #363039; background: #f4f4f505; font-size: 13px; line-height: 1.7; color: #c4c4cc; }
+.scan-note { margin-top: 22px; padding: 18px 20px; border: 1px solid #36363b; background: #f4f4f505; font-size: 13px; line-height: 1.7; color: #c4c4cc; }
 .scan-note strong { color: #f4f4f5; font-weight: 500; }
 .scan-pager { margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 
@@ -150,7 +150,7 @@
 .scan-button:hover { background: #fff; border-color: #fff; box-shadow: 0 0 40px #ffffff30; }
 .scan-button:disabled { opacity: .45; cursor: default; box-shadow: none; }
 .scan-button:disabled:hover { background: #fafafa; border-color: #fafafa; }
-.scan-button-quiet { border-color: #3a3a40; background: transparent; box-shadow: none; color: #c9bfcd; }
+.scan-button-quiet { border-color: #3a3a40; background: transparent; box-shadow: none; color: #c9c9d0; }
 .scan-button-quiet:hover { background: transparent; box-shadow: none; border-color: #f4f4f5; color: #f4f4f5; }
 .scan-progress { margin-top: 18px; max-width: 760px; display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em; color: #94949c; }
 .scan-progress-bar { flex: 1; height: 2px; background: #1d1d20; }
