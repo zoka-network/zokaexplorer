@@ -72,6 +72,9 @@
 .scan-link { color: #e8bdd5; }
 .scan-link:hover { color: #ffe1f1; text-decoration: underline; text-underline-offset: 4px; }
 .scan-muted { color: #8d8492; }
+.scan-fold summary { cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #b0a5b4; }
+.scan-fold summary:hover { color: #e8bdd5; }
+.scan-fold[open] summary { color: #e8bdd5; }
 
 /* Hero and search */
 .scan-hero { padding: 58px 0 10px; }
