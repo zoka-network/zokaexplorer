@@ -1,4 +1,4 @@
-import { CHAIN_ID, STALE_AFTER_SECS } from "@/lib/config";
+import { CHAIN_ID, MAINNET, STALE_AFTER_SECS } from "@/lib/config";
 import { formatInteger, timeAgo } from "@/lib/format";
 import type { Live } from "@/lib/live";
 import type { NodeStatus } from "@/lib/types";
@@ -34,8 +34,10 @@ const LiveStatus = ({ status }: { status: Live<NodeStatus> }) => {
       )}
       {status.live && quiet && (
         <p className="scan-notice">
-          No block for {timeAgo(data.tip_timestamp, now).replace(" ago", "")}. The testnet runs on few miners, so a pause
-          like this is possible; the difficulty drops on its own while nobody finds a block.
+          No block for {timeAgo(data.tip_timestamp, now).replace(" ago", "")}.{" "}
+          {MAINNET
+            ? "A pause like this can happen while few miners are on; the difficulty drops on its own while nobody finds a block."
+            : "The testnet runs on few miners, so a pause like this is possible; the difficulty drops on its own while nobody finds a block."}
         </p>
       )}
       {wrongChain && (
