@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Copy from "@/components/Copy";
 import Layout from "@/components/Layout";
 import { api, ApiError } from "@/lib/api";
-import { TICKER } from "@/lib/config";
+import { readAddress } from "@/lib/address";
+import { FULL_NAME, MAINNET, TICKER } from "@/lib/config";
 import { formatInteger, formatZka, shortHash } from "@/lib/format";
 import type {
   TreasuryMovement,
@@ -125,6 +127,22 @@ function describe(movement: TreasuryMovement) {
 
 export const TreasuryWalletCard = ({ wallet }: { wallet: TreasuryWallet }) => {
   const navigate = useNavigate();
+  // On the mainnet the node gives the full payment key (ZQKEY…, 1,761
+  // characters); the address people share is the ZQ… of 63 inside it, read
+  // with the node's own code. The full key stays one click away.
+  const [short, setShort] = useState("");
+  useEffect(() => {
+    if (!MAINNET) return;
+    let live = true;
+    readAddress(wallet.address)
+      .then((reading) => {
+        if (live && reading.kind === "full") setShort(reading.short);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [wallet.address]);
   const check = () => {
     handOver(wallet.view_key);
     navigate("/wallet");
@@ -171,10 +189,19 @@ export const TreasuryWalletCard = ({ wallet }: { wallet: TreasuryWallet }) => {
         <dl className="scan-facts">
           <dt>Address</dt>
           <dd className="scan-mono break-all">
-            <Link className="scan-link" to={`/address/${wallet.address}`}>
-              {wallet.address}
+            <Link className="scan-link" to={`/address/${short || wallet.address}`}>
+              {short || wallet.address}
             </Link>
-            <Copy value={wallet.address} label="Copy the address" />
+            <Copy value={short || wallet.address} label="Copy the address" />
+            {short && (
+              <details className="scan-fold mt-2">
+                <summary>The {FULL_NAME}</summary>
+                <div className="mt-2">
+                  {wallet.address}
+                  <Copy value={wallet.address} label={`Copy the ${FULL_NAME}`} />
+                </div>
+              </details>
+            )}
           </dd>
           <dt>Full view key</dt>
           <dd className="scan-mono break-all">
