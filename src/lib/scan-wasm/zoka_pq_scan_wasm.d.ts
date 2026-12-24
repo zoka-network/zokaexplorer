@@ -5,6 +5,11 @@ export class Scanner {
     free(): void;
     [Symbol.dispose](): void;
     /**
+     * Read one `/scan2` page (it has to start at [`Scanner::next`]); returns
+     * the tip the node had when it served it.
+     */
+    addPage2(bytes: Uint8Array): number;
+    /**
      * Read one page (it has to start at [`Scanner::next`]); returns the tip
      * the node had when it served it.
      */
@@ -27,6 +32,16 @@ export class Scanner {
      * The height of the next block it needs: ask for `/scan?from=<next>`.
      */
     next(): number;
+    /**
+     * Which pages it reads: `"scan2"` for a full view key that sees every
+     * spend (the mainnet's), `"scan"` otherwise. Ask for `/<pages>?from=…`
+     * and hand them to [`Scanner::add_page2`] or [`Scanner::add_page`].
+     */
+    pages(): string;
+    /**
+     * Whether the balance counts every spend, declared or not.
+     */
+    seesEverySpend(): boolean;
 }
 
 /**
@@ -68,11 +83,14 @@ export interface InitOutput {
     readonly addressKind: (a: number, b: number, c: number) => [number, number];
     readonly integratedShort: (a: number, b: number, c: number) => [number, number];
     readonly integratedTag: (a: number, b: number, c: number) => [number, number];
+    readonly scanner_addPage2: (a: number, b: number, c: number) => [number, number, number];
     readonly scanner_add_page: (a: number, b: number, c: number) => [number, number, number];
     readonly scanner_address: (a: number) => [number, number, number, number];
     readonly scanner_balance: (a: number) => [number, number];
     readonly scanner_new: (a: number, b: number, c: number) => [number, number, number];
     readonly scanner_next: (a: number) => number;
+    readonly scanner_pages: (a: number) => [number, number];
+    readonly scanner_seesEverySpend: (a: number) => number;
     readonly ticker: (a: number) => [number, number];
     readonly zokaIdInput: (a: number, b: number, c: number) => [number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;

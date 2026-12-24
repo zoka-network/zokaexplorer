@@ -213,6 +213,16 @@ export const TreasuryWalletCard = ({ wallet }: { wallet: TreasuryWallet }) => {
               </button>
             </div>
           </dd>
+          {wallet.sees_every_spend && (
+            <>
+              <dt>Spends</dt>
+              <dd>
+                Every spend of this wallet shows here. The view key carries
+                the nullifier key, so a payment out is found by the notes it
+                spends, even when it leaves no record for this key.
+              </dd>
+            </>
+          )}
         </dl>
       </div>
       <div className="scan-card scan-scroll mt-6">
@@ -245,6 +255,14 @@ export const TreasuryWalletCard = ({ wallet }: { wallet: TreasuryWallet }) => {
                     >
                       {row.kind}
                     </span>
+                    {movement.declared === false && (
+                      <span
+                        className="scan-chip ml-2"
+                        title="Found by the notes it spent: the payment left no record for this view key"
+                      >
+                        Undeclared
+                      </span>
+                    )}
                   </td>
                   <td className="num">
                     {row.atoms < 0 ? "−" : "+"}
