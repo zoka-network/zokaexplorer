@@ -12,6 +12,21 @@ export class Scanner {
         wasm.__wbg_scanner_free(ptr, 0);
     }
     /**
+     * Read one `/scan2` page (it has to start at [`Scanner::next`]); returns
+     * the tip the node had when it served it.
+     * @param {Uint8Array} bytes
+     * @returns {number}
+     */
+    addPage2(bytes) {
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.scanner_addPage2(this.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] >>> 0;
+    }
+    /**
      * Read one page (it has to start at [`Scanner::next`]); returns the tip
      * the node had when it served it.
      * @param {Uint8Array} bytes
@@ -89,6 +104,32 @@ export class Scanner {
     next() {
         const ret = wasm.scanner_next(this.__wbg_ptr);
         return ret >>> 0;
+    }
+    /**
+     * Which pages it reads: `"scan2"` for a full view key that sees every
+     * spend (the mainnet's), `"scan"` otherwise. Ask for `/<pages>?from=…`
+     * and hand them to [`Scanner::add_page2`] or [`Scanner::add_page`].
+     * @returns {string}
+     */
+    pages() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.scanner_pages(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * Whether the balance counts every spend, declared or not.
+     * @returns {boolean}
+     */
+    seesEverySpend() {
+        const ret = wasm.scanner_seesEverySpend(this.__wbg_ptr);
+        return ret !== 0;
     }
 }
 if (Symbol.dispose) Scanner.prototype[Symbol.dispose] = Scanner.prototype.free;

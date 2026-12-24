@@ -182,6 +182,9 @@ export interface TreasuryMovement {
   paid_atoms?: number;
   change_atoms?: number;
   fee_atoms?: number;
+  // Mainnet only: false when the spend was found by its nullifiers and the
+  // payment carried no record for the treasury's own key.
+  declared?: boolean;
 }
 
 export interface TreasuryWallet {
@@ -194,6 +197,9 @@ export interface TreasuryWallet {
   sent_atoms: number;
   // Change: what went out and came back in the same payment.
   change_atoms: number;
+  // Mainnet only: the view key holds the nullifier key, so every spend of
+  // this wallet shows up here, declared or not.
+  sees_every_spend?: boolean;
   recent: TreasuryMovement[];
 }
 

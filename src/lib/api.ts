@@ -87,10 +87,11 @@ export const api = {
   // 404 on a network without a published treasury.
   treasury: () => request<TreasuryReport>("/treasury"),
   // The encrypted outputs of up to 100 blocks from `from`, for the view-key
-  // scanner. Every visitor downloads the same pages.
-  scanPage: (from: number) =>
+  // scanner. Every visitor downloads the same pages. A full view key of the
+  // mainnet reads "scan2", the pages with nullifiers, to see every spend.
+  scanPage: (from: number, pages: "scan" | "scan2" = "scan") =>
     request(
-      `/scan?from=${from}&count=100`,
+      `/${pages}?from=${from}&count=100`,
       fetch,
       async (response) => new Uint8Array(await response.arrayBuffer()),
       SCAN_BASE,

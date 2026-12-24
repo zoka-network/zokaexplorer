@@ -37,10 +37,10 @@ let ready: Promise<unknown> | null = null;
 
 // Scan pages have a slow rate of their own (one a second after a burst of
 // ten): when the node says "too many", the scan waits instead of failing.
-async function pageFrom(from: number, signal: AbortSignal): Promise<Uint8Array> {
+async function pageFrom(from: number, pages: "scan" | "scan2", signal: AbortSignal): Promise<Uint8Array> {
   for (;;) {
     try {
-      return await api.scanPage(from);
+      return await api.scanPage(from, pages);
     } catch (error) {
       if (!(error instanceof ApiError && error.status === 429) || signal.aborted) throw error;
       await new Promise((resolve) => setTimeout(resolve, 2_000));
@@ -59,13 +59,16 @@ export async function scanWallet(
   const scanner = new Scanner(key.trim(), NETWORK_ID);
   try {
     const address = scanner.address();
+    // A full view key of the mainnet carries the nullifier key: it reads the
+    // pages with nullifiers and sees every spend, declared or not.
+    const pages = scanner.pages() === "scan2" ? "scan2" : "scan";
     let tip = Infinity;
     while (scanner.next() <= tip) {
       if (signal.aborted) throw new DOMException("The scan was stopped", "AbortError");
-      const page = await pageFrom(scanner.next(), signal);
+      const page = await pageFrom(scanner.next(), pages, signal);
       if (signal.aborted) throw new DOMException("The scan was stopped", "AbortError");
       // A page past the tip comes back empty, and the loop ends.
-      tip = scanner.add_page(page);
+      tip = pages === "scan2" ? scanner.addPage2(page) : scanner.add_page(page);
       onProgress({ scanned: Math.min(scanner.next() - 1, tip), tip });
     }
     return { address, balance: JSON.parse(scanner.balance()) as WalletBalance | WalletReceipts };

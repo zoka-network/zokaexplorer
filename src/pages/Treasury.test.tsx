@@ -55,6 +55,33 @@ describe("the treasury page", () => {
     expect(within(wallet).getByText("Released in monthly steps.")).toBeInTheDocument();
   });
 
+  it("marks a spend found by its nullifiers and says the key sees every spend", () => {
+    const wallet = report.wallets[0];
+    show({
+      ...report,
+      wallets: [
+        {
+          ...wallet,
+          sees_every_spend: true,
+          recent: wallet.recent.map((movement) =>
+            movement.direction === "out" ? { ...movement, declared: false } : movement,
+          ),
+        },
+      ],
+    });
+    const region = screen.getByRole("region", { name: "Development" });
+    const rows = within(region).getAllByRole("row").slice(1);
+    expect(within(rows[0]).getByText("Undeclared")).toBeInTheDocument();
+    expect(within(rows[1]).queryByText("Undeclared")).toBeNull();
+    expect(within(region).getByText(/Every spend of this wallet shows here/)).toBeInTheDocument();
+  });
+
+  it("shows no spend note on the testnet's report", () => {
+    show();
+    expect(screen.queryByText("Undeclared")).toBeNull();
+    expect(screen.queryByText(/Every spend of this wallet shows here/)).toBeNull();
+  });
+
   it("hands the view key to My wallet so anyone can check the balance", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: "Check it yourself" }));
