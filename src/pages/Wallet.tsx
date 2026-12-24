@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { ApiError } from "@/lib/api";
-import { COINBASE_MATURITY, INCOMING_VIEW_KEY_PREFIX, TICKER, VIEW_KEY_PREFIX } from "@/lib/config";
+import { COINBASE_MATURITY, INCOMING_VIEW_KEY_PREFIX, MAINNET, TICKER, VIEW_KEY_PREFIX } from "@/lib/config";
 import { formatInteger, formatZka, shortHash } from "@/lib/format";
 import type { WalletBalance, WalletReceipts } from "@/lib/types";
 import { looksLikeViewKey, scanWallet, takeHandedOver, type ScanProgress, type WalletView } from "@/lib/viewkey";
@@ -14,6 +14,7 @@ type Row = {
   amount: number;
   fee: number;
   memo: string;
+  undeclared?: boolean;
 };
 
 // One row per transaction: a payment of the wallet's own shows what left it
@@ -43,6 +44,7 @@ function rows(balance: WalletBalance | WalletReceipts): Row[] {
     amount: -(s.paid + s.fee),
     fee: s.fee,
     memo: "",
+    undeclared: s.declared === false,
   }));
   return [...received, ...sent].sort((a, b) => b.height - a.height);
 }
@@ -205,8 +207,8 @@ const Wallet = () => {
               <div className="scan-label">Payments</div>
               <div className="scan-stat-value">{formatInteger(history.length)}</div>
               <div className="scan-stat-hint">
-                {formatZka(balance.received_atoms - changeOf(balance))} ZKA in, {formatZka(balance.sent_atoms - changeOf(balance))} {TICKER}
-                out
+                {formatZka(balance.received_atoms - changeOf(balance))} {TICKER} in,{" "}
+                {formatZka(balance.sent_atoms - changeOf(balance))} {TICKER} out
               </div>
             </div>
             </> : <>
@@ -248,6 +250,14 @@ const Wallet = () => {
                     </td>
                     <td>
                       <span className={`scan-chip ${row.kind === "Sent" ? "" : "scan-chip-pink"}`}>{row.kind}</span>
+                      {row.undeclared && (
+                        <span
+                          className="scan-chip ml-2"
+                          title="Found by the notes it spent: the payment left no record for this view key"
+                        >
+                          Undeclared
+                        </span>
+                      )}
                     </td>
                     <td className="num">
                       {row.amount < 0 ? "−" : "+"}
@@ -282,7 +292,7 @@ const Wallet = () => {
           balance when you need to see spending too. Your wallet derives both automatically from the same recovery words.
         </p>
         <pre className="scan-code mt-3">
-          zoka quantic-pq-wallet show-view-key --network testnet --dir &lt;wallets folder&gt; --name &lt;wallet&gt; --incoming
+          zoka quantic-pq-wallet show-view-key --network {MAINNET ? "mainnet" : "testnet"} --dir &lt;wallets folder&gt; --name &lt;wallet&gt; --incoming
         </pre>
         <p className="mt-3">
           With the command-line wallet, use the command above for an incoming key. Omit --incoming for a full key.

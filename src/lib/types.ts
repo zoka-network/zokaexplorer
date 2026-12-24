@@ -147,6 +147,9 @@ export interface SentTransfer {
   paid: number;
   change: number;
   fee: number;
+  /** False when the payment left no record for this key: a mainnet full key
+   *  still finds it by the notes it spent. */
+  declared?: boolean;
 }
 
 export interface WalletBalance {

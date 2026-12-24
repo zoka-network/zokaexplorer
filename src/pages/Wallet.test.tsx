@@ -48,6 +48,23 @@ describe("wallet view scopes", () => {
     expect(await screen.findByText("Balance", { exact: true })).toBeInTheDocument();
     expect(screen.getByText("Spendable", { exact: true })).toBeInTheDocument();
     expect(screen.getByText("Sent", { exact: true })).toBeInTheDocument();
+    expect(screen.getByText(/ZKA in, .* ZKA out/)).toBeInTheDocument();
+    expect(screen.queryByText("Undeclared")).toBeNull();
+  });
+
+  it("marks a payment that left no record for the key", async () => {
+    vi.mocked(scanWallet).mockResolvedValue({ address: incoming.address, balance: {
+      kind: "full", height: 5, balance_atoms: 75, spendable_atoms: 63, immature_atoms: 12,
+      received_atoms: 244, sent_atoms: 169, received: [],
+      sent: [
+        { txid: "03".repeat(32), height: 3, spent: 69, paid: 10, change: 58, fee: 1, declared: false },
+        { txid: "04".repeat(32), height: 4, spent: 58, paid: 7, change: 50, fee: 1, declared: true },
+      ],
+    } });
+    start();
+    expect(await screen.findByText("Undeclared")).toBeInTheDocument();
+    expect(screen.getAllByText("Undeclared")).toHaveLength(1);
+    expect(screen.getByText("Undeclared").closest("tr")).toHaveTextContent("#3");
   });
 
   it("does not restore results if a pending scan finishes after forgetting the key", async () => {
