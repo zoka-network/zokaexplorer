@@ -131,7 +131,8 @@ const ApiDocs = () => (
         </dd>
         <dt>Caching</dt>
         <dd>
-          Full blocks under the latest checkpoint never change and are served as immutable; block summaries (whose{" "}
+          Full scan pages (<span className="scan-mono">/scan</span>, <span className="scan-mono">/scan2</span>) under
+          the latest checkpoint never change and are served as immutable; block summaries (whose{" "}
           <span className="scan-mono">confirmations</span> field changes) cache for 60 seconds, and the rest for a few
           seconds.
         </dd>
