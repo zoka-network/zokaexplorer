@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { ApiError, isBlockHash, recall, remember, request } from "./api";
 import { formatBytes, formatDuration, formatHashrate, formatZka, shortHash, timeAgo } from "./format";
-import { handOver, looksLikeViewKey, takeHandedOver } from "./viewkey";
+import { handOver, holdsViewKey, isPublicQuery, looksLikeViewKey, takeHandedOver } from "./viewkey";
 
 const reply = (status: number, body: unknown, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...headers } });
@@ -86,5 +86,18 @@ describe("view keys", () => {
     handOver("zqtestview2abc");
     expect(takeHandedOver()).toBe("zqtestview2abc");
     expect(takeHandedOver()).toBeNull();
+  });
+
+  it("never reach a URL, of either network and however they were pasted", () => {
+    for (const pasted of ["zqview2abc", "zqviewin2abc", "ZQTESTVIEW2ABC", '"zqtestviewin2abc"', "my key: zqview2abc"]) {
+      expect(holdsViewKey(pasted)).toBe(true);
+      expect(isPublicQuery(pasted)).toBe(false);
+    }
+    // Recovery words pasted by mistake, or anything else that names nothing.
+    expect(isPublicQuery("abandon ability able about above absent")).toBe(false);
+    expect(isPublicQuery("password")).toBe(false);
+    for (const named of ["12345", "#12345", "Ab".repeat(32), "zqtest2abc", "zqtesti2abc", "ZQKEYabc", "ZQabc"]) {
+      expect(isPublicQuery(named)).toBe(true);
+    }
   });
 });

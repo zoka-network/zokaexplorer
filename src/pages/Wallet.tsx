@@ -7,6 +7,8 @@ import { formatInteger, formatZka, shortHash } from "@/lib/format";
 import type { WalletBalance, WalletReceipts } from "@/lib/types";
 import { looksLikeViewKey, scanWallet, takeHandedOver, type ScanProgress, type WalletView } from "@/lib/viewkey";
 
+const WRONG_KEY = `An incoming view key starts with ${INCOMING_VIEW_KEY_PREFIX}; a full view key starts with ${VIEW_KEY_PREFIX}.`;
+
 type Row = {
   height: number;
   txid: string;
@@ -100,7 +102,8 @@ const Wallet = () => {
     const handed = takeHandedOver();
     if (handed) {
       setKey(handed);
-      void scan(handed);
+      if (looksLikeViewKey(handed)) void scan(handed);
+      else setError(WRONG_KEY);
     }
     return () => abort.current?.abort();
   }, []);
@@ -109,7 +112,7 @@ const Wallet = () => {
     event.preventDefault();
     const text = key.trim();
     if (!looksLikeViewKey(text)) {
-      setError(`An incoming view key starts with ${INCOMING_VIEW_KEY_PREFIX}; a full view key starts with ${VIEW_KEY_PREFIX}.`);
+      setError(WRONG_KEY);
       return;
     }
     void scan(text);

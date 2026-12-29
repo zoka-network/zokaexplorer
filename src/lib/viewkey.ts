@@ -12,6 +12,16 @@ import type { WalletBalance, WalletReceipts } from "./types";
 export const looksLikeViewKey = (text: string) =>
   [VIEW_KEY_PREFIX, INCOMING_VIEW_KEY_PREFIX].some((prefix) => text.trim().startsWith(prefix));
 
+// Text that holds a view key of any network, however it was pasted: in quotes,
+// in capitals, after other words, or the other network's. looksLikeViewKey says
+// what this page can read; this one says what must never reach a URL.
+export const holdsViewKey = (text: string) => /zq(test|reg|regtest)?view/i.test(text);
+
+// What the search box may put in a URL: a height, a hash or an address. Any
+// other text stays in the page, since it can be a secret pasted by mistake.
+export const isPublicQuery = (text: string) =>
+  !holdsViewKey(text) && (/^#?\d{1,12}$/.test(text) || /^[0-9a-f]{64}$/i.test(text) || /^zq[0-9a-z]+$/i.test(text));
+
 // The search box hands a pasted key over in memory, never through the URL.
 let handedOver: string | null = null;
 export function handOver(key: string) {
