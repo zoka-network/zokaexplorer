@@ -29,9 +29,8 @@ npm run build
 The scanner is `crates/zoka-pq-scan-wasm` of the
 [node repository](https://github.com/zoka-network/zokanetwork). To update it:
 
-```sh
-cd <node repository>/crates/zoka-pq-scan-wasm
-wasm-pack build --release --target web --out-dir pkg --no-pack
+```powershell
+& <node repository>\scripts\build-wasm.ps1 -Crate zoka-pq-scan-wasm
 cd <zokaexplorer>
 npm run update-wasm -- <node repository>
 ```
@@ -73,5 +72,7 @@ the mainnet:
   project; the mainnet build still reads the pages straight from the API.
 
 ## License
+
+Created and maintained by **Natosh Zoka**.
 
 [MIT](LICENSE). The bundled fonts keep their own licenses.
