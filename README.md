@@ -4,6 +4,10 @@ The block explorer of Zoka Quantic, at [zokascan.cc](https://zokascan.cc). Publi
 data comes from the node. View keys are read in the browser and are never sent to
 the API, put in a URL or stored.
 
+![The home page of ZokaScan](docs/images/zokascan.png)
+
+![The network charts of ZokaScan](docs/images/network.png)
+
 ## View keys
 
 My wallet and the search box accept full view keys (`zqtestview2…`) and
