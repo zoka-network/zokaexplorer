@@ -67,3 +67,7 @@ the mainnet:
   `api.zokascan.cc`.
 - Cloudflare's `/scan` function takes `ZOKA_API` from the variables of the Pages
   project; the mainnet build still reads the pages straight from the API.
+
+## License
+
+[MIT](LICENSE). The bundled fonts keep their own licenses.
